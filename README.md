@@ -16,6 +16,7 @@ I built this project to practice writing modular Python functions, handling floa
 
 - 💰 **Custom Tip & Tax Calculations**: Adjust tip percentages and sales tax to calculate exact totals.
 - 👥 **Bill Splitting**: Automatically divides the subtotal, tax, and tip equally among any number of people.
+- ⚖️ **Uneven Splits**: Set relative shares for each person (for example, `2,1,1`) and distribute rounding cents so individual payments sum exactly to the total.
 - 🌐 **Streamlit Web UI**: Simple, clean web interface with real-time metric cards.
 - 💻 **CLI Mode**: Interactive terminal prompt and command-line argument support.
 - 🧪 **Unit Tests**: Covered with `pytest` unit tests for calculation edge cases.

@@ -27,6 +27,17 @@ def test_command_line_arguments_run_the_calculator():
     assert "Person 1: $55.00" in result.stdout
 
 
+def test_command_line_supports_weighted_bill_splits():
+    result = run_cli(
+        "--bill", "100", "--tip", "0", "--tax", "0", "--people", "3",
+        "--shares", "2,1,1",
+    )
+
+    assert result.returncode == 0
+    assert "Person 1: $50.00" in result.stdout
+    assert "Person 2: $25.00" in result.stdout
+
+
 def test_interactive_cli_reports_non_numeric_input_without_traceback():
     result = run_cli(input_text="not-a-number\n")
 

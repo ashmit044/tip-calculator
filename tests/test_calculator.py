@@ -1,7 +1,7 @@
 """Unit tests for Tip & Bill Splitter."""
 
 import pytest
-from calculator import calculate_tip_and_split
+from calculator import calculate_tip_and_split, parse_split_weights
 
 
 def test_standard_tip_calculation():
@@ -44,6 +44,25 @@ def test_individual_shares_reconcile_to_total_when_split_has_remainder():
     assert result["per_person_total"] == 3.33
     assert result["per_person_shares"] == [3.34, 3.33, 3.33]
     assert round(sum(result["per_person_shares"]), 2) == result["total_bill"]
+
+
+def test_weighted_split_reconciles_to_total_after_cent_rounding():
+    result = calculate_tip_and_split(
+        10.00, tip_percentage=0, num_people=3, split_weights=[1, 2, 0]
+    )
+
+    assert result["per_person_shares"] == [3.33, 6.67, 0.0]
+    assert sum(result["per_person_shares"]) == result["total_bill"]
+    assert result["split_percentages"] == [100 / 3, 200 / 3, 0.0]
+
+
+@pytest.mark.parametrize(
+    "weights, people",
+    [("1,2", 3), ("0,0", 2), ("1,-1", 2), ("1,nan", 2)],
+)
+def test_custom_share_parser_rejects_invalid_weights(weights, people):
+    with pytest.raises(ValueError):
+        parse_split_weights(weights, people)
 
 
 def test_rejects_non_finite_currency_values():
