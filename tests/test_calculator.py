@@ -70,6 +70,13 @@ def test_rejects_non_finite_currency_values():
         calculate_tip_and_split(float("nan"))
 
 
+@pytest.mark.parametrize("field", ["bill_amount", "tip_percentage", "tax_percentage"])
+def test_rejects_negative_values_before_rounding(field):
+    values = {"bill_amount": 10, field: -0.001}
+    with pytest.raises(ValueError, match="negative"):
+        calculate_tip_and_split(**values)
+
+
 @pytest.mark.parametrize("num_people", [2.5, True, "3"])
 def test_rejects_non_integer_headcounts(num_people):
     with pytest.raises(ValueError, match="positive whole number"):

@@ -20,6 +20,8 @@ def _as_money(value: float, field_name: str) -> Decimal:
 
     if not amount.is_finite():
         raise ValueError(f"{field_name} must be a finite number.")
+    if amount < 0:
+        raise ValueError(f"{field_name} cannot be negative.")
     return amount.quantize(_CENT, rounding=ROUND_HALF_UP)
 
 
@@ -54,12 +56,6 @@ def calculate_tip_and_split(
     tip_rate = _as_money(tip_percentage, "Tip percentage")
     tax_rate = _as_money(tax_percentage, "Tax percentage")
 
-    if bill < 0:
-        raise ValueError("Bill amount cannot be negative.")
-    if tip_rate < 0:
-        raise ValueError("Tip percentage cannot be negative.")
-    if tax_rate < 0:
-        raise ValueError("Tax percentage cannot be negative.")
     if (
         isinstance(num_people, bool)
         or not isinstance(num_people, int)
